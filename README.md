@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Vendor Research](./vendor-research) | Ranks fictional vendor records with BM25 and flags conflicting or missing specifications with source quotes. |
 | [Order Agent Evaluation Lab](./agent-lab) | Compares an ML router with and without order checks, with decision traces and reproducible failure cases. |
 | [Healthcare Claims Workflow](https://github.com/nikhila102/Health-care_claims) | Retrieves evidence from fictional policies and routes uncertain questions to human review. |
 | [Python Codebase Search](https://github.com/nikhila102/nikhila102/tree/main/codebase-search) | Finds functions and classes in local Python code and returns exact file and line references. |
