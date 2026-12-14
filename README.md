@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Order Agent Evaluation Lab](./agent-lab) | Compares an ML router with and without order checks, with decision traces and reproducible failure cases. |
 | [Healthcare Claims Workflow](https://github.com/nikhila102/Health-care_claims) | Retrieves evidence from fictional policies and routes uncertain questions to human review. |
 | [Python Codebase Search](https://github.com/nikhila102/nikhila102/tree/main/codebase-search) | Finds functions and classes in local Python code and returns exact file and line references. |
 | [AI Job Application Assistant](https://github.com/nikhila102/ai-job-application-assistant) | A Streamlit project in progress for capturing job preferences and building a career profile. |
