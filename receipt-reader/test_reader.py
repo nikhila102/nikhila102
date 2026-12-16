@@ -35,3 +35,22 @@ class ReaderTests(unittest.TestCase):
             self.assertEqual(row["exact"], 0)
             self.assertEqual(row["total_digits"], 25)
             self.assertEqual(len(row["first_errors"]), 3)
+
+    def test_isolated_pixel_does_not_move_crop(self):
+        image = render(42204, np.random.default_rng(0), shift=0, noise=0)
+        image.putpixel((60, 44), 0)
+        self.assertEqual(read_cents(image, self.model), 42204)
+
+    def test_opposite_edges_are_not_neighbors(self):
+        image = Image.new("L", SIZE, 255)
+        for x in (60, 83):
+            image.putpixel((x, 50), 0)
+        with self.assertRaisesRegex(ValueError, "Missing digit"):
+            read_cents(image, self.model)
+
+    def test_paired_noise_comparison(self):
+        baseline = evaluate(train(denoise=False), 30, denoise=False)
+        filtered = evaluate(self.model, 30)
+        for key in ("standard", "shifted"):
+            self.assertEqual(filtered[key]["exact"], baseline[key]["exact"])
+        self.assertGreater(filtered["noisy"]["exact"], baseline["noisy"]["exact"])

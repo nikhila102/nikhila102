@@ -26,14 +26,22 @@ def render(cents, rng, shift=1, noise=8):
     return Image.fromarray(np.clip(pixels, 0, 255).astype("uint8"))
 
 
-def features(image):
+def features(image, *, denoise=True):
     if image.size != SIZE:
         raise ValueError("Expected a 200 by 96 receipt")
     gray = np.asarray(image.convert("L"), dtype=float)
     cells = []
     for x in CELLS:
         patch = gray[44:80, x:x+24]
-        rows, cols = np.where(patch < 128)
+        dark = patch < 128
+        if denoise:
+            # Only connected ink should determine the crop. Zero padding
+            # prevents opposite edges from counting as adjacent pixels.
+            padded = np.pad(dark, 1)
+            neighbors = (padded[:-2, 1:-1] | padded[2:, 1:-1] |
+                         padded[1:-1, :-2] | padded[1:-1, 2:])
+            dark &= neighbors
+        rows, cols = np.where(dark)
         if not len(rows):
             raise ValueError("Missing digit")
         ink = patch[rows.min():rows.max()+1, cols.min():cols.max()+1]
@@ -43,21 +51,21 @@ def features(image):
     return np.stack(cells)
 
 
-def train():
+def train(*, denoise=True):
     rng = np.random.default_rng(42)
     samples = [[] for _ in range(10)]
     for digit in range(10):
         for _ in range(8):
-            samples[digit].extend(features(render(digit * 11111, rng)))
+            samples[digit].extend(features(render(digit * 11111, rng), denoise=denoise))
     return np.mean(samples, axis=1)
 
 
-def read_cents(image, model):
-    distances = ((features(image)[:, None, :] - model) ** 2).mean(axis=2)
+def read_cents(image, model, *, denoise=True):
+    distances = ((features(image, denoise=denoise)[:, None, :] - model) ** 2).mean(axis=2)
     return int("".join(map(str, distances.argmin(axis=1))))
 
 
-def evaluate(model, count=100):
+def evaluate(model, count=100, *, denoise=True):
     amounts = np.random.default_rng(17).choice(
         np.setdiff1d(np.arange(100000), np.arange(10) * 11111), count, replace=False)
     results = {}
@@ -67,7 +75,7 @@ def evaluate(model, count=100):
         digits = 0
         for amount in amounts:
             expected = int(amount)
-            predicted = read_cents(render(expected, rng, shift, noise), model)
+            predicted = read_cents(render(expected, rng, shift, noise), model, denoise=denoise)
             digits += sum(a == b for a, b in zip(f"{expected:05d}", f"{predicted:05d}"))
             if expected != predicted:
                 errors.append(dict(expected_cents=expected, predicted_cents=predicted))
@@ -82,8 +90,15 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--sample", help="Save a synthetic PNG to a new path")
     mode.add_argument("--read", help="Read a fixed-layout demo PNG")
+    mode.add_argument("--compare", action="store_true",
+                      help="Evaluate both crop methods on identical images")
     args = parser.parse_args()
-    if args.sample:
+    if args.compare:
+        print(json.dumps({
+            "baseline": evaluate(train(denoise=False), denoise=False),
+            "filtered": evaluate(train()),
+        }, indent=2))
+    elif args.sample:
         with open(args.sample, "xb") as output:
             render(12345, np.random.default_rng(7), shift=0).save(output, format="PNG")
     elif args.read:
