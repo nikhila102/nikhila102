@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Inference Batching Lab](./inference-lab) | Simulates five AI request scheduling policies and compares throughput, wait times and wasted processing. |
 | [Receipt Reader](./receipt-reader) | Reads totals from synthetic receipts and measures how digit placement and image noise affect accuracy. |
 | [Vendor Research](./vendor-research) | Ranks fictional vendor records with BM25 and flags conflicting or missing specifications with source quotes. |
 | [Order Agent Evaluation Lab](./agent-lab) | Compares an ML router with and without order checks, with decision traces and reproducible failure cases. |
