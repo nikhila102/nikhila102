@@ -1,0 +1,8 @@
+{
+  "old": ["30s","r1"],
+  "new": ["30s","r1"],
+  "retry": ["2","r1"],
+  "location": ["west","r3"],
+  "quota": ["500","r9"],
+  "future": null
+}

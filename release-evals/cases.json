@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "r1": {"version":"1.0","timeout":"30s","retries":"2"},
+    "r2": {"version":"2.0","timeout":"60s","retries":"2"},
+    "r3": {"version":"2.0","timeout":"60s","region":"west"},
+    "r4": {"version":"2.0","region":"east"}
+  },
+  "questions": {
+    "old": ["1.0","timeout"],
+    "new": ["2.0","timeout"],
+    "retry": ["2.0","retries"],
+    "location": ["2.0","region"],
+    "quota": ["1.0","quota"],
+    "future": ["3.0","timeout"]
+  }
+}
