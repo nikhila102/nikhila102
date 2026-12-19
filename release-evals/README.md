@@ -15,6 +15,23 @@ python evaluate.py --strict answers.json
 
 The last command intentionally exits 1. The six hand-written examples include one supported answer, one correct refusal to guess, one wrong value, one stale citation and two unjustified answers. These are test fixtures. No language model was run.
 
+## Generate and grade with Ollama
+
+Optional path for a machine with [Ollama](https://docs.ollama.com/api/generate) and a local instruction model already installed. Start Ollama locally with cloud features disabled. From the release-evals directory, choose an installed model tag from the list. Replace the example tag if necessary.
+
+```sh
+ollama list
+python run_local.py qwen2.5:3b > run.json
+```
+
+The runner sends the fictional questions and source records to 127.0.0.1 on port 11434. It requests JSON and grades the returned predictions with the same rules as the saved-file workflow. No answer file is included in the prompt. The client never pulls models. Use a trusted local server because the server controls where inference happens.
+
+Exit 0 means all cases passed. Exit 1 means a valid report contains grading failures. Exit 2 means the request or response failed validation or the service was unavailable. Check stderr before reading the redirected file in that case.
+
+The output includes the requested model tag, generation settings, prompt fingerprint, predictions and case-level report. Keep the model ID from `ollama list` with your results because tags can change. A fixed seed cannot guarantee identical output across hardware or versions.
+
+The automated integration tests send real HTTP requests to a temporary local server with scripted replies. They verify the workflow without measuring a language model's accuracy.
+
 ## Grade a saved response
 
 Give a model the fictional [case file](cases.json). Each question maps an ID to a software version and a field. Use this prompt with the file contents.
