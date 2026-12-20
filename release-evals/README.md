@@ -15,6 +15,26 @@ python evaluate.py --strict answers.json
 
 The last command intentionally exits 1. The six hand-written examples include one supported answer, one correct refusal to guess, one wrong value, one stale citation and two unjustified answers. These are test fixtures. No language model was run.
 
+## Compare two runs in a browser
+
+From `release-evals`, generate a standalone HTML dashboard using only Python. Open the resulting file locally.
+
+```sh
+python compare.py --output demo.html
+```
+
+The scripted demo scores 2/6 on both sides. Example B fixes the timeout for version 2.0 but stops answering the version 1.0 question. The table shows both changes, each answer and its version-specific evidence. These examples illustrate how an unchanged total can hide a regression.
+
+For two saved outputs from `run_local.py` (see below), put the baseline first.
+
+```sh
+python compare.py baseline.json candidate.json --output comparison.html
+```
+
+Use a new output filename each time. The comparison checks each prompt fingerprint against the current questions, sources and instructions, then grades the predictions again. It ignores saved scores. A change counts as an improvement or regression only when the pass status changes. Compare individual cells for changes between error types.
+
+The dashboard includes predictions and source values. Keep it local. A matching fingerprint does not authenticate the run or guarantee identical model settings. Use the original JSON files to check settings. Six synthetic questions cannot establish general model reliability.
+
 ## Generate and grade with Ollama
 
 Optional path for a machine with [Ollama](https://docs.ollama.com/api/generate) and a local instruction model already installed. Start Ollama locally with cloud features disabled. From the release-evals directory, choose an installed model tag from the list. Replace the example tag if necessary.
