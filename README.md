@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Fraud Review Queue](./review-queue) | Compares a trained classifier with a high-value rule under a daily review limit and changing fraud patterns. |
 | [Freight Dispatch Planner](./dispatch) | Finds an inspected route, asks for approval and blocks dispatch if the route changes during review. |
 | [Release QA Evaluator](./release-evals) | Checks structured answers against version-specific sources and flags unsupported claims and incorrect citations. |
 | [Inference Batching Lab](./inference-lab) | Simulates five AI request scheduling policies and compares throughput, wait times and wasted processing. |
