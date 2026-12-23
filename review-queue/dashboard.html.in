@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud review capacity</title>
+<style>
+body{margin:6vh auto;padding:0 5%;max-width:850px;background:#f0f5f6;color:#122d40;font:17px/1.55 system-ui}
+header{color:#01695c;font-weight:700;letter-spacing:.08em;font-size:14px}
+h1{line-height:1.1;font-size:clamp(32px,6vw,56px);margin:.45em 0}
+label{display:inline-block;margin:12px 18px 12px 0}
+select{display:block;font:inherit;padding:8px;border:1px solid #678;border-radius:6px;background:white;color:inherit}
+article{background:white;border-radius:14px;padding:18px;margin:12px 0}
+h2{font-size:20px;margin:0 0 8px}
+.track{display:flex;border-radius:5px;overflow:hidden;background:#f7bc65;height:16px;margin:10px 0}
+.track span{background:#007969}
+#delta{border-left:4px solid #007969;padding:10px 16px;font-weight:600}
+</style>
+<header>RISK ANALYTICS / SYNTHETIC DATA / SEED @SEED@</header>
+<h1>What can reviewers catch?</h1>
+<p>Each period covers five days of 200 transactions per day. In the second period, fewer fraudulent transactions are high value.</p>
+<label>Daily reviews<select id="budget"></select></label>
+<label>Fraud pattern<select id="period"><option value="stable">Original</option><option value="shifted">Changed</option></select></label>
+<main aria-live="polite"></main>
+<p>Green shows fraud among reviews (precision). Gold shows false alarms. Recall measures the share of all fraud caught. The model stays fixed across both periods.</p>
+<script>
+const data = @DATA@;
+const budget = document.querySelector('#budget');
+const period = document.querySelector('#period');
+for (const n of Object.keys(data)) budget.add(new Option(n,n));
+budget.value = '10';
+const pct = x => x === null ? 'N/A' : (100*x).toFixed(1)+'%';
+function card(title,r){
+  return `<article><h2>${title}</h2>
+  <strong>${r.caught} caught</strong> · ${r.false_alarms} false alarms · ${r.missed} missed
+  <div class="track"><span style="width:${100*r.caught/r.reviewed}%"></span></div>
+  Precision ${pct(r.precision)} · Recall ${pct(r.recall)}</article>`;
+}
+function draw(){
+  const {naive_bayes:m, high_value_first:b} = data[budget.value][period.value];
+  const diff = m.caught-b.caught;
+  const comparison = diff === 0 ? 'the same number of fraud cases as' :
+    Math.abs(diff) + (diff > 0 ? ' more' : ' fewer') + ' fraud cases than';
+  document.querySelector('main').innerHTML =
+    `<p id="delta">With ${m.reviewed} reviews, the model catches ${comparison} the rule.</p>` +
+    card('Trained model',m)+card('High-value rule',b);
+}
+budget.onchange = period.onchange = draw;
+draw();
+</script>
+</html>
