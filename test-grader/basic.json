@@ -1,0 +1,20 @@
+[
+  {
+    "subtotal": 1000,
+    "member": false,
+    "express": false,
+    "expected": 500
+  },
+  {
+    "subtotal": 6000,
+    "member": false,
+    "express": true,
+    "expected": 300
+  },
+  {
+    "subtotal": 1000,
+    "member": true,
+    "express": false,
+    "expected": 0
+  }
+]
