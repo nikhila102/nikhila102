@@ -10,7 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
-| [AI Test Case Grader](./test-grader) | Scores proposed test cases against six deliberately introduced shipping bugs and flags incorrect expected results. |
+| [AI Test Case Grader](./test-grader) | Grades three test cases against six shipping bugs with optional [local Ollama generation and replay](./test-grader#local-generation-and-replay). |
 | [Fraud Review Queue](./review-queue) | Explore how daily review limits affect fraud detection and false alarms in an [offline dashboard](./review-queue#interactive-dashboard). |
 | [Freight Dispatch Planner](./dispatch) | Finds an inspected route, asks for approval and blocks dispatch if the route changes during review. |
 | [Release QA Evaluator](./release-evals) | Checks structured answers against version-specific sources and flags unsupported claims and incorrect citations. |

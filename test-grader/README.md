@@ -15,6 +15,28 @@ python -m unittest -v
 
 Both files are hand-written synthetic controls. No live model is required or benchmarked.
 
+## Local generation and replay
+
+From `test-grader`, try the fixed three-case evaluation offline first.
+
+```sh
+python generate.py --replay focused.json
+python generate.py --replay basic.json
+```
+
+The focused control finds 6/6 bugs (exit 0). The basic control finds 2/6 (exit 1). Both are hand-written. Exit 1 also flags incorrect expected fees. Invalid responses, duplicate inputs, the wrong number of cases or connection errors exit 2.
+
+For optional generation, start Ollama locally on port 11434 with cloud features disabled. Replace LOCAL_TAG below with an already installed local model from `ollama list` that supports structured output. No model download is performed by the script.
+
+```sh
+python generate.py --model LOCAL_TAG --seed 42 --save run42.json
+python generate.py --replay run42.json
+```
+
+The runner sends the shipping rules and an output schema to the local server. It prints the request settings and saves the raw completed response before grading, even if the model produced invalid JSON. Use a fresh filename each time. Record the model ID and runtime version alongside the settings. A seed alone cannot guarantee identical generations. Replay scores the saved data without contacting Ollama.
+
+The automated tests use a simulated local HTTP server. Neither control score measures live model performance.
+
 ## Evaluate a coding assistant
 
 1. Run `python grader.py` to print the exact task. Give only that prompt to your model. Keep the examples and grader out of its context.
