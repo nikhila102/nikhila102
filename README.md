@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Broadband Latency Monitor](./network-lab) | Compares global and hourly alert thresholds on simulated network slowdowns across 100 runs. |
 | [AI Test Case Grader](./test-grader) | Grades three test cases against six shipping bugs with optional [local Ollama generation and replay](./test-grader#local-generation-and-replay). |
 | [Fraud Review Queue](./review-queue) | Explore how daily review limits affect fraud detection and false alarms in an [offline dashboard](./review-queue#interactive-dashboard). |
 | [Freight Dispatch Planner](./dispatch) | Finds an inspected route, asks for approval and blocks dispatch if the route changes during review. |
