@@ -36,3 +36,24 @@ for name in runs[0]:
 | 100 seeds | Hourly | 2,503 | 297 | 129 |
 
 The hourly approach learns the evening rise and can flag smaller overnight changes. Its zero false alarms on seed 42 did not hold across runs. The simulation favors a predictable daily pattern and varies only noise across seeds. Real data may contain missing hours, changing schedules and incidents during training. This is a statistical baseline with no live network access.
+
+## Incident review
+
+From `network-lab`, inspect one simulated week or compare 100 independent runs.
+
+```sh
+python incidents.py --seed 42 --details
+python incidents.py --seed 0 --trials 100
+python -m unittest
+```
+
+Consecutive alert hours form one local ticket, even across midnight. A gap starts a new ticket. The first hourly ticket for seed 42 spans hours 3–4 and peaks 8.75 ms above the limit at hour 3. Suggestions use simple timing rules to propose checks for a human. Latency alone cannot establish a cause. No tickets are sent.
+
+The scorer separately groups consecutive simulated slowdown hours. Any overlap counts as detection. A delayed detection misses the first hour. One ticket can cover multiple incidents. A false ticket contains only normal hours and a mixed ticket contains both normal and affected hours.
+
+| Method | Alert hours | Tickets | Mixed | False | Incidents detected / 1,400 | Delayed | Missed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Global | 4,392 | 1,256 | 700 | 2 | 1,254 | 104 | 146 |
+| Hourly | 2,632 | 1,474 | 24 | 105 | 1,369 | 123 | 31 |
+
+Why does the global method have so few entirely false tickets? Its long evening alerts often overlap the scheduled slowdowns. Counting only false tickets hides normal hours inside 700 mixed tickets. Compare both hour and incident metrics before choosing an alert policy.
