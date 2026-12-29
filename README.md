@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Text-to-SQL Evaluation Lab](./sql-eval) | Tests SQL answers against five synthetic library datasets and shows when counting loans overstates active borrowers. |
 | [Invoice Arithmetic Checker](./invoice-check) | Reads cropped invoice summaries with Tesseract OCR and flags mismatches with line-by-line evidence. |
 | [Broadband Latency Monitor](./network-lab) | Groups broadband alerts into [incident summaries](./network-lab#incident-review) and compares missed slowdowns and false alarms across 100 simulations. |
 | [AI Test Case Grader](./test-grader) | Grades three test cases against six shipping bugs with optional [local Ollama generation and replay](./test-grader#local-generation-and-replay). |
