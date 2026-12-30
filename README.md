@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Next Destination Recommender](./travel-rank) | Compares personalized city suggestions with popularity across 500 simulated travel sessions. |
 | [Text-to-SQL Evaluation Lab](./sql-eval) | Tests SQL answers against five synthetic library datasets and shows when counting loans overstates active borrowers. |
 | [Invoice Arithmetic Checker](./invoice-check) | Reads cropped invoice summaries with Tesseract OCR and flags mismatches with line-by-line evidence. |
 | [Broadband Latency Monitor](./network-lab) | Groups broadband alerts into [incident summaries](./network-lab#incident-review) and compares missed slowdowns and false alarms across 100 simulations. |
