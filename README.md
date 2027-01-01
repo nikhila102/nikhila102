@@ -10,6 +10,7 @@
 
 | Project | What it does |
 | --- | --- |
+| [Booking Agent Retry Evaluation](./booking-eval) | Checks for duplicate reservations and unresolved outcomes across 27 simulated tool-call scenarios. |
 | [Retail Demand Forecasting](./retail-forecast) | Compares weekly Ridge forecasts with last week's demand and tracks simulated shortages and surplus. |
 | [Next Destination Recommender](./travel-rank) | Compares personalized city suggestions with popularity across 500 simulated travel sessions. |
 | [Text-to-SQL Evaluation Lab](./sql-eval) | Tests SQL answers against five synthetic library datasets and shows when counting loans overstates active borrowers. |
